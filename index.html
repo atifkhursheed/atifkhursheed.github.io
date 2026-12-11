@@ -392,6 +392,67 @@ footer nav a:hover{color:var(--accent)}
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:30;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;color:#04210f;box-shadow:0 10px 30px rgba(37,211,102,.35)}
 .wa-float svg{width:26px;height:26px}
 @media (max-width:600px){.wa-float{width:48px;height:48px;right:14px;bottom:14px} .wa-float svg{width:22px;height:22px}}
+
+/*FX-BEGIN*/
+#contact{--lamp-h:45;--lamp:hsl(var(--lamp-h) 95% 60%);--lamp-soft:hsla(var(--lamp-h),95%,60%,.16);--lamp-glow:hsla(var(--lamp-h),95%,60%,.38)}
+.contact{align-items:stretch}
+.contact > div:first-child{display:flex;flex-direction:column}
+.contact > div:first-child .rows{margin-bottom:0}
+.fx-right{display:flex;flex-direction:column;gap:18px}
+.fx-right form{flex:1}
+.fx-right .cta{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.fx-right .cta .btn{flex:1 1 0;justify-content:center;white-space:nowrap}
+.fx-right .reply-note{margin:0;justify-content:center}
+.lamp-rig{position:relative;width:100%;height:250px}
+.lamp-stage{display:flex;align-items:center;flex:1 1 auto;min-height:250px;position:relative;margin:4px 0 18px;border-radius:var(--r-lg);background:radial-gradient(120% 90% at 30% 100%,#141414,#0b0b0b);border:1px solid var(--line);overflow:visible;isolation:isolate}
+.lamp-stage .hint{position:absolute;right:18px;bottom:14px;text-align:right;font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);transition:color .4s}
+.lamp-stage .hint b{color:var(--lamp);font-weight:600;transition:color .4s}
+.lamp-svg{position:absolute;left:22px;top:10px;width:190px;height:230px;overflow:visible;z-index:2}
+.lamp-svg .metal{fill:#1d1d1d;stroke:#2c2c2c;stroke-width:1.5}
+.lamp-svg .arm{stroke:#262626;stroke-width:9;stroke-linecap:round;fill:none}
+.lamp-svg .joint{fill:#0f0f0f;stroke:#3a3a3a;stroke-width:2}
+.lamp-svg .rim{fill:#2a2a2a;transition:fill .35s,filter .35s}
+.lamp-svg .bulb{fill:#3a3a3a;transition:fill .35s}
+.lamp-svg .foot{fill:#2b2b2b;transition:fill .35s}
+.lamp-on .lamp-svg .rim{fill:var(--lamp);filter:drop-shadow(0 0 8px var(--lamp))}
+.lamp-on .lamp-svg .bulb{fill:#fff}
+.lamp-on .lamp-svg .foot{fill:var(--lamp)}
+.lamp-cone{position:absolute;left:155px;top:-127px;width:640px;height:360px;z-index:1;pointer-events:none;transform-origin:0 50%;transform:rotate(24deg);
+  background:linear-gradient(90deg,var(--lamp-glow),hsla(var(--lamp-h),95%,60%,.12) 50%,transparent 95%);
+  clip-path:polygon(0 calc(50% - 34px),100% 12%,100% 80%,0 calc(50% + 34px));opacity:0;transition:opacity .45s ease,background .45s;mix-blend-mode:screen;filter:blur(2px)}
+.lamp-on .lamp-cone{opacity:1}
+.lamp-pool{position:absolute;left:40px;bottom:16px;width:150px;height:22px;border-radius:50%;background:radial-gradient(closest-side,var(--lamp-glow),transparent);opacity:0;transition:opacity .45s}
+.lamp-on .lamp-pool{opacity:1}
+.cord{position:absolute;left:131px;top:84px;width:44px;height:120px;margin-left:-22px;z-index:3;background:none;border:0;padding:0;cursor:grab;touch-action:none;color:inherit}
+.cord:active{cursor:grabbing}
+.cord .line{position:absolute;left:50%;top:0;width:2px;height:var(--cord-len,78px);margin-left:-1px;background:linear-gradient(#3a3a3a,#6b6b6b);transition:height .35s cubic-bezier(.3,1.8,.5,1)}
+.cord .knob{position:absolute;left:50%;top:var(--cord-len,78px);width:16px;height:16px;margin:-2px 0 0 -8px;border-radius:50%;border:2px solid #8a8a8a;background:#111;transition:top .35s cubic-bezier(.3,1.8,.5,1),border-color .35s,box-shadow .35s}
+.lamp-on .cord .knob{border-color:var(--lamp);box-shadow:0 0 12px var(--lamp-glow)}
+.cord.dragging .line,.cord.dragging .knob{transition:none}
+.cord:focus-visible{outline:none}
+.cord:focus-visible .knob{outline:2px solid var(--lamp);outline-offset:3px}
+@keyframes cord-nudge{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(7deg)}96%{transform:rotate(-5deg)}}
+.lamp-stage:not(.pulled) .cord{animation:cord-nudge 3.2s ease-in-out infinite;transform-origin:50% 0}
+#contact form{transition:border-color .45s,box-shadow .45s,filter .45s}
+#contact.lamp-off-init form{filter:brightness(.82) saturate(.8)}
+#contact.lamp-on form{border-color:hsla(var(--lamp-h),95%,60%,.55);box-shadow:-30px 0 90px -20px var(--lamp-glow),0 0 0 4px hsla(var(--lamp-h),95%,60%,.06)}
+#contact.lamp-on form .btn.primary{background:var(--lamp);color:#0b0b0b;transition:background .45s}
+#contact.lamp-on form input:focus,#contact.lamp-on form select:focus,#contact.lamp-on form textarea:focus{border-color:var(--lamp)}
+#contact.lamp-on .h2 em{color:var(--lamp);text-shadow:0 0 28px var(--lamp-glow);transition:color .45s,text-shadow .45s}
+@media (max-width:860px){
+  .lamp-stage{min-height:230px}
+  .fx-right .cta .btn{flex:1 1 auto}
+  .lamp-cone{width:520px;transform:rotate(62deg)}
+}
+/* mask reveal on thumbnails */
+.fx-mask{clip-path:inset(0 0 100% 0 round 12px);transition:clip-path .9s cubic-bezier(.2,.8,.2,1)}
+.fx-mask.fx-in{clip-path:inset(0 0 0 0 round 12px)}
+@media (prefers-reduced-motion:reduce){
+  .fx-mask{clip-path:none}
+  .lamp-stage:not(.pulled) .cord{animation:none}
+  .lamp-cone,.lamp-pool,.cord .line,.cord .knob,#contact form{transition:none}
+}
+/*FX-END*/
 </style>
 </head>
 <body>
@@ -1278,15 +1339,37 @@ footer nav a:hover{color:var(--accent)}
       <p class="eyebrow">Contact</p>
       <h2 class="h2">Have a project <em>in mind?</em></h2>
       <p class="lede">Tell me what you sell, where the leads come from and where the follow-up breaks. I'll reply with the fastest way to fix it.</p>
+      <!--FX-LAMP-BEGIN-->
+      <div class="lamp-stage" id="lamp-stage">
+       <div class="lamp-rig">
+        <div class="lamp-cone" aria-hidden="true"></div>
+        <div class="lamp-pool" aria-hidden="true"></div>
+        <svg class="lamp-svg" viewBox="0 0 190 230" aria-hidden="true">
+          <ellipse class="foot" cx="62" cy="214" rx="46" ry="9"/>
+          <ellipse class="metal" cx="62" cy="210" rx="44" ry="8"/>
+          <path class="arm" d="M62 208 L40 132 L104 60"/>
+          <circle class="joint" cx="40" cy="132" r="7"/>
+          <circle class="joint" cx="104" cy="60" r="6"/>
+          <g transform="rotate(-55 104 62)">
+            <path class="metal" d="M94 74 Q96 26 136 24 Q176 26 178 74 Z"/>
+            <ellipse class="rim" cx="136" cy="75" rx="43" ry="8"/>
+            <ellipse class="bulb" cx="136" cy="76" rx="16" ry="3.5"/>
+          </g>
+        </svg>
+        <button class="cord" id="lamp-cord" type="button" aria-pressed="false" aria-label="Pull the lamp cord to light up the inquiry form. Each pull changes the colour.">
+          <span class="line"></span><span class="knob"></span>
+        </button>
+       </div>
+        <p class="hint" id="lamp-hint">Pull the cord <b>&#8595;</b></p>
+      </div>
+<!--FX-LAMP-END-->
       <div class="rows">
         <a class="row" href="mailto:atifkhursheed001@gmail.com"><span class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Email</small><strong>atifkhursheed001@gmail.com</strong></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="row" href="tel:+923016528008"><span class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span><span><small>Phone</small><strong>+92 301 6528008</strong></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <a class="row" href="https://wa.me/923016528008" target="_blank" rel="noopener"><span class="s-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.7 7.1L4 20l1.4-4.2A8 8 0 1 1 20 11.5z"/><path d="M9.5 9.5c0 2.5 2.5 5 5 5l1-1.5-1.8-.9-.8.8a4 4 0 0 1-1.8-1.8l.8-.8-.9-1.8z"/></svg></span><span><small>WhatsApp</small><strong>Chat on WhatsApp</strong></span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="cta"><a class="btn ghost" href="https://www.linkedin.com/in/atifmarth40/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><a class="btn ghost" href="https://www.facebook.com/atifmarth40/" target="_blank" rel="noopener">Facebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><a class="btn ghost" href="https://www.upwork.com/freelancers/~01c901e1ed9f35335d" target="_blank" rel="noopener">View Upwork profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
-      <p class="reply-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Replies within one business day. Based in Pakistan, working US and UK hours.</span></p>
     </div>
-    <form class="reveal" id="inquiry" action="" method="post">
+    <div class="fx-right reveal"><form id="inquiry" action="" method="post">
       <div class="f2">
         <label for="f-name"><span>Full name <b class="req">*</b></span><input id="f-name" name="name" required autocomplete="name"></label>
         <label for="f-email"><span>Email <b class="req">*</b></span><input id="f-email" name="email" type="email" required autocomplete="email"></label>
@@ -1305,6 +1388,9 @@ footer nav a:hover{color:var(--accent)}
       <button class="btn primary" type="submit">Send inquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       <p class="note" id="form-note">Sends straight to my WhatsApp. Replies within one business day.</p>
     </form>
+      <div class="cta"><a class="btn ghost" href="https://www.linkedin.com/in/atifmarth40/" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><a class="btn ghost" href="https://www.facebook.com/atifmarth40/" target="_blank" rel="noopener">Facebook <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a><a class="btn ghost" href="https://www.upwork.com/freelancers/~01c901e1ed9f35335d" target="_blank" rel="noopener">View Upwork profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>
+      <p class="reply-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Replies within one business day. Based in Pakistan, working US and UK hours.</span></p>
+    </div>
   </div>
 </section>
 </main>
@@ -1415,5 +1501,61 @@ footer nav a:hover{color:var(--accent)}
 })();
 </script>
 
+<script>/*FX-JS*/
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* 1. pull-cord lamp */
+  var sec=document.getElementById('contact'),stage=document.getElementById('lamp-stage'),cord=document.getElementById('lamp-cord'),hint=document.getElementById('lamp-hint');
+  if(sec&&stage&&cord){
+    var hues=[45,182,345,150,220],names=['amber','teal','pink','green','ice'],step=-1,BASE=78,MAX=150;
+    sec.classList.add('lamp-off-init');
+    function pull(){
+      step++;var on=step<hues.length;
+      if(!on)step=-1;
+      sec.classList.toggle('lamp-on',on);sec.classList.remove('lamp-off-init');
+      stage.classList.add('pulled');
+      if(on){sec.style.setProperty('--lamp-h',hues[step]);}
+      cord.setAttribute('aria-pressed',on?'true':'false');
+      hint.innerHTML=on?'Light: <b>'+names[step]+'</b> &middot; pull again':'Pull the cord <b>&#8595;</b>';
+    }
+    function setLen(px){cord.style.setProperty('--cord-len',px+'px')}
+    var y0=null,moved=false;
+    cord.addEventListener('pointerdown',function(e){y0=e.clientY;moved=false;cord.classList.add('dragging');cord.setPointerCapture(e.pointerId)});
+    cord.addEventListener('pointermove',function(e){if(y0===null)return;var d=Math.max(0,Math.min(MAX-BASE,e.clientY-y0));if(d>4)moved=true;setLen(BASE+d)});
+    function release(e){
+      if(y0===null)return;var d=e.clientY-y0;y0=null;cord.classList.remove('dragging');
+      if(!moved||d>28)pull();
+      if(!reduce&&!moved){setLen(BASE+34);setTimeout(function(){setLen(BASE)},140)}else{setLen(BASE)}
+    }
+    cord.addEventListener('pointerup',release);
+    cord.addEventListener('pointercancel',function(){y0=null;cord.classList.remove('dragging');setLen(BASE)});
+    cord.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();pull();if(!reduce){setLen(BASE+34);setTimeout(function(){setLen(BASE)},140)}}});
+    cord.addEventListener('click',function(e){if(e.detail===0)return;e.preventDefault()});
+  }
+  if(!('IntersectionObserver' in window))return;
+  /* 2. text scramble on eyebrows */
+  var glyphs='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+/<>';
+  function scramble(el){
+    var final=el.textContent,len=final.length,frame=0,total=len*2+10;
+    (function tick(){
+      var out='';
+      for(var i=0;i<len;i++){var lock=frame>=i*2+8;out+=(lock||final[i]===' ')?final[i]:glyphs[(Math.random()*glyphs.length)|0]}
+      el.textContent=out;frame++;
+      if(frame<=total)requestAnimationFrame(tick);else el.textContent=final;
+    })();
+  }
+  if(!reduce){
+    var eb=document.querySelectorAll('section > .eyebrow, .contact .eyebrow');
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){scramble(e.target);so.unobserve(e.target)}})},{threshold:.6});
+    Array.prototype.forEach.call(eb,function(el){so.observe(el)});
+  }
+  /* 3. mask reveal on thumbnails */
+  if(!reduce){
+    var shots=document.querySelectorAll('.card .shot');
+    var mo=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var s=e.target.querySelector('.shot');if(s)s.classList.add('fx-in');mo.unobserve(e.target)}})},{threshold:.12});
+    Array.prototype.forEach.call(shots,function(s,i){s.classList.add('fx-mask');s.style.transitionDelay=(i%3)*110+'ms';mo.observe(s.closest('.card')||s.parentNode)});
+  }
+})();
+</script>
 </body>
 </html>
